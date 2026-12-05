@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 export default function Home() {
   const [empleado, setEmpleado] = useState('');
@@ -7,8 +7,11 @@ export default function Home() {
   const [mostrarAviso, setMostrarAviso] = useState(false);
   const [datosRespuesta, setDatosRespuesta] = useState(null);
   const [errorMsg, setErrorMsg] = useState('');
+  const [fechaHoy, setFechaHoy] = useState('');
 
-  const fechaHoy = new Date().toLocaleDateString('es-ES');
+  useEffect(() => {
+    setFechaHoy(new Date().toLocaleDateString('es-ES'));
+  }, []);
 
   const enviarSolicitud = async (confirmadoExtra = false) => {
     if (!empleado.trim()) return;
